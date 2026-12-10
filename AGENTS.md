@@ -17,6 +17,22 @@ When a task originates from a Jira issue in project CRIC, use the connected offi
 4. **When work fails:** Do not move the issue to In Review. Comment with the failure and leave it In Progress.
 5. **Done is reserved for a merged PR:** Never transition an issue to Done merely because implementation or PR creation is complete. Only transition it to Done after independently verifying that the associated GitHub PR has been merged. A human reviewer must perform the merge; OpenHands must never merge its own PR.
 
+## Pull request reviewer assignment
+
+For every pull request created in this repository with `main` as its base branch:
+
+1. After the PR is successfully created, automatically request a review from GitHub user `anisfiftyfive`.
+2. Use the connected GitHub integration's reviewer-request action when available. Otherwise, use the authenticated GitHub API through the connected integration:
+   - Method: `POST`
+   - Endpoint: `/repos/anisrahmankhan/openhands-cricscore-demo/pulls/{PR_NUMBER}/requested_reviewers`
+   - JSON body: `{"reviewers":["anisfiftyfive"]}`
+3. Verify the result by checking that `anisfiftyfive` appears in the PR's requested reviewers.
+4. Include the reviewer assignment result in the Jira completion comment along with the PR URL, branch, commit SHA, and verification results.
+5. If the reviewer request fails, report the exact error and continue without claiming the reviewer was assigned. Do not abandon a successfully created PR.
+6. Do not create a separate GitHub Actions workflow or modify application code for reviewer assignment.
+
+Reviewer assignment is only a request. It does not approve, merge, or close the PR. Human review and merge control must remain intact.
+
 ## Tool and security requirements
 
 - Use the official Atlassian MCP tools for Jira issue reads, comments, and transitions when they are available in the conversation.
