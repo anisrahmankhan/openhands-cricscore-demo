@@ -16,6 +16,19 @@ export type Bowler = {
   economy: string
 }
 
+export type PartnershipBatter = {
+  name: string
+  runs: number
+  balls: number
+  onStrike: boolean
+}
+
+export type Partnership = {
+  batters: PartnershipBatter[]
+  runs: number
+  balls: number
+}
+
 export const match = {
   competition: '2nd ODI · 2026',
   venue: 'Sawai Mansingh Stadium, Jaipur',
@@ -46,3 +59,12 @@ export const bowlers: Bowler[] = [
 ]
 
 export const recentBalls = ['1', '4', '0', 'W', '2', '6']
+
+export const partnership: Partnership = {
+  batters: [
+    { name: 'Virat Kohli', runs: 42, balls: 29, onStrike: true },
+    { name: 'KL Rahul', runs: 35, balls: 20, onStrike: false },
+  ],
+  runs: 77,
+  balls: 49,
+}

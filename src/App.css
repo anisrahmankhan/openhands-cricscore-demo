@@ -61,6 +61,20 @@ tr:last-child td { border-bottom: 0; }
 .total-label { margin-left: auto; font-weight: 700; letter-spacing: .7px; }
 .bowling-note { display: flex; align-items: center; gap: 8px; margin-top: 15px; padding: 10px; border-radius: 7px; background: #f7f8fa; color: #8390a0; font-size: 9px; }
 .note-icon { display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid #aab4c1; border-radius: 50%; font-size: 9px; font-weight: 700; }
+.partnership-card { grid-column: 1 / -1; padding: 22px 21px 20px; }
+.partnership-batters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.partnership-batter { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 15px; border: 1px solid #eef1f4; border-radius: 10px; background: #f9fafb; }
+.partnership-name strong { display: block; color: #25354b; font: 700 13px Manrope, sans-serif; }
+.partnership-name span { display: block; margin-top: 4px; color: #9aa4b1; font-size: 8px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.partnership-name .on-strike { color: #c98a25; }
+.partnership-score { text-align: right; font-variant-numeric: tabular-nums; }
+.partnership-score strong { display: block; color: #14243b; font: 800 20px Manrope, sans-serif; letter-spacing: -.5px; }
+.partnership-score span { color: #9aa4b1; font-size: 9px; }
+.partnership-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 15px; overflow: hidden; border-radius: 10px; background: #14243b; }
+.partnership-stats > div { padding: 14px 16px; }
+.partnership-stats span { display: block; color: #8fa0b7; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.partnership-stats strong { display: block; margin-top: 5px; color: #fff; font: 800 20px Manrope, sans-serif; letter-spacing: -.5px; }
+.partnership-stats > div:first-child strong { color: #e9a23b; }
 .recent-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 18px; padding: 19px 22px; }
 .recent-title { margin: 0; gap: 20px; }.recent-title .eyebrow { margin-bottom: 4px; }.recent-title h2 { font-size: 15px; }
 .balls-row { display: flex; align-items: center; gap: 9px; }
@@ -70,3 +84,5 @@ tr:last-child td { border-bottom: 0; }
 .footer { display: flex; justify-content: space-between; padding: 25px 2px 0; color: #a0aab7; font-size: 8px; font-weight: 600; }
 @media (max-width: 760px) { .page-shell { padding: 0 17px 24px; }.match-heading { align-items: flex-start; gap: 15px; }.score-panel { padding: 24px 20px; grid-template-columns: 1fr; gap: 20px; }.score-divider { width: 100%; height: 1px; }.opposition { padding-left: 0; }.content-grid { grid-template-columns: 1fr; }.recent-card { align-items: flex-start; flex-direction: column; }.balls-row { gap: 7px; }.ball { width: 30px; height: 30px; } }
 @media (max-width: 420px) { .topbar { height: 63px; }.match-heading { padding-top: 25px; }.live-pill { padding: 7px 9px; }.score-line strong { font-size: 42px; }.score-meta { gap: 18px; }.batting-card, .bowling-card { padding: 18px 13px; }.balls-row { gap: 5px; }.ball { width: 27px; height: 27px; }.over-total { margin-left: 2px; font-size: 8px; } }
+@media (max-width: 560px) { .partnership-batters { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .partnership-card { padding: 18px 13px; }.partnership-batter { padding: 12px; }.partnership-stats > div { padding: 12px 10px; }.partnership-stats strong { font-size: 17px; } }

@@ -1,6 +1,8 @@
-import { batters, bowlers, match, recentBalls } from './data'
+import { batters, bowlers, match, partnership, recentBalls } from './data'
 
 function App() {
+  const partnershipRunRate = ((partnership.runs / partnership.balls) * 6).toFixed(2)
+
   return (
     <main className="page-shell">
       <header className="topbar">
@@ -89,6 +91,32 @@ function App() {
             </table>
           </div>
           <div className="bowling-note"><span className="note-icon">i</span> Australia need wickets to slow India's scoring rate.</div>
+        </article>
+
+        <article className="card partnership-card">
+          <div className="card-heading">
+            <div><p className="eyebrow">CURRENT PARTNERSHIP</p><h2>Batting together</h2></div>
+            <span className="card-count">UNBROKEN</span>
+          </div>
+          <div className="partnership-batters">
+            {partnership.batters.map((batter) => (
+              <div className="partnership-batter" key={batter.name}>
+                <div className="partnership-name">
+                  <strong>{batter.name}</strong>
+                  <span className={batter.onStrike ? 'on-strike' : ''}>{batter.onStrike ? 'On strike' : 'Non-striker'}</span>
+                </div>
+                <div className="partnership-score">
+                  <strong>{batter.runs}</strong>
+                  <span>{batter.balls} balls</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="partnership-stats">
+            <div><span>PARTNERSHIP</span><strong>{partnership.runs}</strong></div>
+            <div><span>BALLS</span><strong>{partnership.balls}</strong></div>
+            <div><span>RUN RATE</span><strong>{partnershipRunRate}</strong></div>
+          </div>
         </article>
       </section>
 
