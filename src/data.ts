@@ -39,6 +39,7 @@ export const match = {
   bowlingTeam: 'Australia',
   bowlingCode: 'AUS',
   score: '185/4',
+  extras: 15,
   overs: '18.2',
   runRate: '10.09',
   status: 'LIVE',
