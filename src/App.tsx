@@ -1,4 +1,5 @@
 import { batters, bowlers, match, partnership, recentBalls } from './data'
+import RunShareChart from './RunShareChart'
 
 function describeBall(ball: string) {
   if (ball === 'W') return 'Wicket'
@@ -115,7 +116,7 @@ function App() {
               </tbody>
             </table>
           </div>
-          <div className="innings-footer"><span>EXTRAS</span><strong>15</strong><span className="footer-detail">(b 2, lb 3, w 10)</span><span className="total-label">TOTAL</span><strong>185/4</strong></div>
+          <div className="innings-footer"><span>EXTRAS</span><strong>{match.extras}</strong><span className="footer-detail">(b 2, lb 3, w 10)</span><span className="total-label">TOTAL</span><strong>185/4</strong></div>
         </article>
 
         <article className="card bowling-card">
@@ -168,6 +169,8 @@ function App() {
             <div><span>RUN RATE</span><strong>{partnershipRunRate}</strong></div>
           </div>
         </article>
+
+        <RunShareChart />
       </section>
 
       <section className="card recent-card">
