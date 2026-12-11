@@ -1,5 +1,13 @@
 import { batters, bowlers, match, partnership, recentBalls } from './data'
 
+function describeBall(ball: string) {
+  if (ball === 'W') return 'Wicket'
+  if (ball === '4') return 'Boundary, four runs'
+  if (ball === '6') return 'Boundary, six runs'
+  if (ball === '0') return 'No run'
+  return `${ball} run${ball === '1' ? '' : 's'}`
+}
+
 function App() {
   const partnershipRunRate = ((partnership.runs / partnership.balls) * 6).toFixed(2)
 
@@ -39,6 +47,48 @@ function App() {
           <div className="team-label"><span className="flag australia-flag"><i /><i /></span> {match.bowlingTeam.toUpperCase()}</div>
           <p className="yet-to-bat">Yet to bat</p>
           <p className="toss-note">{match.toss}</p>
+        </div>
+      </section>
+
+      <section className="snapshot-panel" aria-label="Match snapshot">
+        <div className="snapshot-heading">
+          <div>
+            <p className="eyebrow">MATCH SNAPSHOT</p>
+            <h2>Current situation</h2>
+          </div>
+          <span className="snapshot-status">{match.status}</span>
+        </div>
+        <dl className="snapshot-stats">
+          <div className="snapshot-stat snapshot-score">
+            <dt>Score</dt>
+            <dd>{match.score}</dd>
+          </div>
+          <div className="snapshot-stat">
+            <dt>Overs</dt>
+            <dd>{match.overs}</dd>
+          </div>
+          <div className="snapshot-stat">
+            <dt>Run rate</dt>
+            <dd>{match.runRate}</dd>
+          </div>
+          <div className="snapshot-stat">
+            <dt>Partnership</dt>
+            <dd>{partnership.runs}<span> runs · {partnership.balls} balls</span></dd>
+          </div>
+        </dl>
+        <div className="snapshot-deliveries">
+          <p className="snapshot-label">Recent deliveries</p>
+          <ul className="snapshot-balls">
+            {recentBalls.map((ball, index) => (
+              <li
+                key={`snapshot-${ball}-${index}`}
+                className={`ball ${ball === 'W' ? 'wicket' : ball === '4' || ball === '6' ? 'boundary' : ''}`}
+              >
+                <span aria-hidden="true">{ball}</span>
+                <span className="sr-only">{describeBall(ball)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

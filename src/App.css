@@ -36,6 +36,21 @@ h1 { margin-bottom: 7px; font: 800 clamp(25px, 4vw, 34px) Manrope, sans-serif; l
 .opposition { padding-left: 42px; }
 .yet-to-bat { margin: 15px 0 6px; color: #fff; font: 600 19px Manrope, sans-serif; }
 .toss-note { margin: 0; color: #91a1b6; font-size: 11px; }
+.snapshot-panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px 22px; margin-top: 18px; padding: 20px 22px; border: 1px solid #e8ecf1; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px #24364b08; }
+.snapshot-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; grid-column: 1 / -1; }
+.snapshot-heading .eyebrow { margin-bottom: 4px; }
+.snapshot-heading h2 { font-size: 16px; }
+.snapshot-status { padding: 5px 9px; border: 1px solid #f2d9d6; border-radius: 20px; color: #c44c45; background: #fff7f6; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.snapshot-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; min-width: 0; }
+.snapshot-stat { min-width: 0; padding: 11px 13px; border-radius: 10px; background: #f7f8fa; }
+.snapshot-stat dt { color: #8793a5; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.snapshot-stat dd { margin: 6px 0 0; color: #14243b; font: 800 21px Manrope, sans-serif; letter-spacing: -.6px; font-variant-numeric: tabular-nums; }
+.snapshot-score dd { color: #c98a25; }
+.snapshot-stat dd span { color: #7d8a9c; font: 500 10px 'DM Sans', sans-serif; letter-spacing: 0; }
+.snapshot-deliveries { min-width: 0; }
+.snapshot-label { margin: 0 0 8px; color: #8793a5; font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.snapshot-balls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .content-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; margin-top: 20px; }
 .card { border: 1px solid #e8ecf1; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px #24364b08; }
 .batting-card, .bowling-card { padding: 22px 21px 17px; min-width: 0; }
@@ -83,6 +98,6 @@ tr:last-child td { border-bottom: 0; }
 .ball.boundary { background: #e5f4eb; color: #24834b; }.ball.wicket { background: #fde9e7; color: #c94e46; }
 .over-total { margin-left: 7px; color: #738095; font-size: 9px; font-weight: 700; letter-spacing: .7px; }
 .footer { display: flex; justify-content: space-between; padding: 25px 2px 0; color: #a0aab7; font-size: 8px; font-weight: 600; }
-@media (max-width: 760px) { .page-shell { padding: 0 17px 24px; }.match-heading { align-items: flex-start; gap: 15px; }.score-panel { padding: 24px 20px; grid-template-columns: 1fr; gap: 20px; }.score-divider { width: 100%; height: 1px; }.opposition { padding-left: 0; }.content-grid { grid-template-columns: 1fr; }.recent-card { align-items: flex-start; flex-direction: column; }.balls-row { gap: 7px; }.ball { width: 30px; height: 30px; } }
-@media (max-width: 420px) { .topbar { height: 63px; }.match-heading { padding-top: 25px; }.live-pill { padding: 7px 9px; }.score-line strong { font-size: 42px; }.score-meta { gap: 18px; }.batting-card, .bowling-card { padding: 18px 13px; }.balls-row { gap: 5px; }.ball { width: 27px; height: 27px; }.over-total { margin-left: 2px; font-size: 8px; } }
+@media (max-width: 760px) { .page-shell { padding: 0 17px 24px; }.match-heading { align-items: flex-start; gap: 15px; }.score-panel { padding: 24px 20px; grid-template-columns: 1fr; gap: 20px; }.score-divider { width: 100%; height: 1px; }.opposition { padding-left: 0; }.snapshot-panel { grid-template-columns: minmax(0, 1fr); }.snapshot-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }.content-grid { grid-template-columns: 1fr; }.recent-card { align-items: flex-start; flex-direction: column; }.balls-row { gap: 7px; }.ball { width: 30px; height: 30px; } }
+@media (max-width: 420px) { .topbar { height: 63px; }.match-heading { padding-top: 25px; }.live-pill { padding: 7px 9px; }.score-line strong { font-size: 42px; }.score-meta { gap: 18px; }.snapshot-panel { padding: 17px 14px; }.snapshot-stat dd { font-size: 19px; }.batting-card, .bowling-card { padding: 18px 13px; }.balls-row { gap: 5px; }.ball { width: 27px; height: 27px; }.over-total { margin-left: 2px; font-size: 8px; } }
 @media (max-width: 420px) { .partnership-card { padding: 18px 13px; }.partnership-batter { padding: 12px; }.partnership-stats > div { padding: 12px 10px; }.partnership-stats strong { font-size: 17px; } }
